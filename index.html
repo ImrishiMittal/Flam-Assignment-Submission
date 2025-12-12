@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Bézier Rope</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="canvasWrap">
+      <canvas id="c"></canvas>
+      <div class="footer">Drag green points • Use device tilt on mobile</div>
+    </div>
+
+    <div class="panel">
+      <h1>Interactive Bézier Rope</h1>
+      <p class="small">
+        A cubic Bézier curve with spring-physics dynamic control points.  
+        Tangents are drawn at intervals to visualize direction.
+      </p>
+
+      <label>Spring stiffness (k): <span id="kVal">120</span></label>
+      <input id="kRange" type="range" min="20" max="500" value="120">
+
+      <label>Damping: <span id="dVal">18</span></label>
+      <input id="dRange" type="range" min="0" max="60" value="18">
+
+      <label>Sample step (tStep): <span id="tVal">0.01</span></label>
+      <input id="tRange" type="range" min="0.002" max="0.03" step="0.001" value="0.01">
+
+      <div class="row">
+        <button id="resetBtn" class="btn">Reset</button>
+        <button id="toggleTangents" class="btn green">Toggle tangents</button>
+      </div>
+
+      <div class="smallStat" id="fpsStat">FPS: -</div>
+      <div class="hint">
+        Tip: open this page on your phone (same network) to use device orientation.
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
